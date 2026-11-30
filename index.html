@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <meta name="description" content="CyberGuard؛ داشبورد آموزشی پایش امنیت سایبری و معماری کامپیوتر" />
+  <title>CyberGuard | مرکز پایش امنیت سایبری</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span>CG</span><i></i></div>
+        <div><strong>CyberGuard</strong><small>مرکز پایش هوشمند</small></div>
+      </div>
+      <div class="workspace-label">فضای کاری</div>
+      <nav class="nav-menu" aria-label="منوی اصلی">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span> نمای کلی</button>
+        <button class="nav-item" data-view="threats"><span class="nav-icon">⌁</span> مرکز تهدیدها <b class="nav-count">۸</b></button>
+        <button class="nav-item" data-view="network"><span class="nav-icon">◎</span> وضعیت شبکه</button>
+        <button class="nav-item" data-view="hardware"><span class="nav-icon">▤</span> پایش سخت‌افزار</button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon">▧</span> گزارش‌ها</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">?</div>
+          <strong>راهنمای سامانه</strong>
+          <p>با بخش‌های مختلف داشبورد آشنا شوید.</p>
+          <button id="helpBtn">مشاهده راهنما <span>←</span></button>
+        </div>
+        <div class="profile">
+          <div class="avatar">CG</div>
+          <div><strong>مدیر سامانه</strong><small>دسترسی آزمایشی</small></div>
+          <span class="profile-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="mobile-menu" id="mobileMenu" aria-label="باز کردن منو">☰</button>
+          <div class="breadcrumb">داشبورد <span>/</span> <strong id="pageTitle">نمای کلی</strong></div>
+        </div>
+        <div class="topbar-left">
+          <div class="system-status"><i></i> همه سامانه‌ها فعال</div>
+          <button class="icon-button" id="refreshBtn" title="به‌روزرسانی" aria-label="به‌روزرسانی">↻</button>
+          <div class="date-chip" id="currentDate">—</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow"><span></span> مرکز عملیات امنیت</div>
+          <h1 id="welcomeTitle">سلام، مدیر سامانه</h1>
+          <p id="welcomeSubtitle">وضعیت امنیت شبکه و عملکرد سخت‌افزار را در یک نگاه بررسی کنید.</p>
+        </div>
+        <div class="heading-actions">
+          <button class="btn btn-outline" id="exportBtn"><span>⇩</span> خروجی گزارش</button>
+          <button class="btn btn-primary" id="scanBtn"><span>⌕</span> اجرای اسکن آزمایشی</button>
+        </div>
+      </section>
+
+      <div id="overviewView" class="view-panel">
+        <section class="metric-grid">
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon blue">⌁</span><span class="trend positive">↓ ۱۲٪</span></div>
+            <div class="metric-label">تهدیدهای شناسایی‌شده</div>
+            <div class="metric-value" id="threatMetric">۱۲۸</div>
+            <div class="metric-foot">در ۲۴ ساعت گذشته <span>مقایسه با روز قبل</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon green">◉</span><span class="trend positive">+ ۳٪</span></div>
+            <div class="metric-label">سلامت کلی سامانه</div>
+            <div class="metric-value">۹۶.۸<span class="unit">٪</span></div>
+            <div class="metric-foot">وضعیت مطلوب <span>به‌روزرسانی خودکار</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon orange">⊙</span><span class="trend warning">۲ مورد</span></div>
+            <div class="metric-label">هشدارهای نیازمند بررسی</div>
+            <div class="metric-value" id="alertMetric">۰۸</div>
+            <div class="metric-foot">۲ مورد با اولویت بالا <span>در صف بررسی</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon purple">⇄</span><span class="trend positive">پایدار</span></div>
+            <div class="metric-label">ترافیک شبکه</div>
+            <div class="metric-value">۲.۴<span class="unit"> GB</span></div>
+            <div class="metric-foot">داده تبادل‌شده امروز <span>ورودی و خروجی</span></div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div><h2>روند رویدادهای امنیتی</h2><p>تعداد رویدادهای ثبت‌شده در بازه زمانی انتخابی</p></div>
+              <select id="chartRange" class="select-control" aria-label="بازه نمودار">
+                <option value="day">۲۴ ساعت اخیر</option>
+                <option value="week">۷ روز اخیر</option>
+                <option value="month">۳۰ روز اخیر</option>
+              </select>
+            </div>
+            <div class="chart-legend"><span><i class="legend-dot blue-dot"></i> رویدادهای شناسایی‌شده</span><span><i class="legend-dot pale-dot"></i> رویدادهای مسدودشده</span></div>
+            <div class="chart-wrap"><canvas id="eventsChart" height="110"></canvas></div>
+          </article>
+          <article class="panel score-panel">
+            <div class="panel-header"><div><h2>امتیاز امنیت</h2><p>ارزیابی شاخص‌های اصلی سامانه</p></div><span class="tiny-info">ⓘ</span></div>
+            <div class="score-ring"><div class="ring-inner"><strong>۹۶.۸</strong><span>از ۱۰۰</span></div></div>
+            <div class="score-status"><span class="status-dot"></span> سطح امنیت: مطلوب</div>
+            <div class="score-breakdown">
+              <div><span>امنیت شبکه</span><strong>۹۸٪</strong><i><b style="width:98%"></b></i></div>
+              <div><span>کنترل دسترسی</span><strong>۹۴٪</strong><i><b style="width:94%"></b></i></div>
+              <div><span>سلامت سخت‌افزار</span><strong>۹۷٪</strong><i><b style="width:97%"></b></i></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="content-grid lower-grid">
+          <article class="panel table-panel">
+            <div class="panel-header"><div><h2>آخرین رویدادهای امنیتی</h2><p>مرور فعالیت‌های مهم ثبت‌شده</p></div><button class="text-button" data-goto="threats">مشاهده همه ←</button></div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>نوع رویداد</th><th>آدرس IP</th><th>شدت</th><th>زمان</th><th>وضعیت</th></tr></thead>
+                <tbody id="eventsTable">
+                  <tr><td><span class="event-name"><i class="event-symbol red">!</i> تلاش ورود ناموفق</span></td><td class="mono">185.22.64.10</td><td><span class="severity high">زیاد</span></td><td>۱۰:۴۲</td><td><span class="state blocked">مسدود شد</span></td></tr>
+                  <tr><td><span class="event-name"><i class="event-symbol amber">↗</i> ترافیک غیرعادی</span></td><td class="mono">91.208.12.44</td><td><span class="severity medium">متوسط</span></td><td>۱۰:۱۸</td><td><span class="state review">در بررسی</span></td></tr>
+                  <tr><td><span class="event-name"><i class="event-symbol blue">⌁</i> اسکن پورت</span></td><td class="mono">45.81.23.7</td><td><span class="severity low">کم</span></td><td>۰۹:۵۶</td><td><span class="state blocked">مسدود شد</span></td></tr>
+                  <tr><td><span class="event-name"><i class="event-symbol red">!</i> درخواست مشکوک</span></td><td class="mono">103.14.88.21</td><td><span class="severity high">زیاد</span></td><td>۰۹:۳۱</td><td><span class="state review">در بررسی</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="panel hardware-mini">
+            <div class="panel-header"><div><h2>وضعیت سخت‌افزار</h2><p>نمای کلی منابع پردازشی</p></div><span class="live-label"><i></i> آزمایشی</span></div>
+            <div class="resource-row"><div class="resource-title"><span>پردازنده (CPU)</span><strong id="cpuValue">۳۸٪</strong></div><div class="progress"><i id="cpuBar" style="width:38%"></i></div></div>
+            <div class="resource-row"><div class="resource-title"><span>حافظه اصلی (RAM)</span><strong id="ramValue">۶۴٪</strong></div><div class="progress"><i id="ramBar" class="purple-bar" style="width:64%"></i></div></div>
+            <div class="resource-row"><div class="resource-title"><span>حافظه نهان (Cache)</span><strong>۲۱٪</strong></div><div class="progress"><i class="green-bar" style="width:21%"></i></div></div>
+            <button class="wide-link" data-goto="hardware">جزئیات معماری و سخت‌افزار <span>←</span></button>
+          </article>
+        </section>
+      </div>
+
+      <section id="threatsView" class="view-panel hidden">
+        <div class="section-intro"><div><h2>مرکز تهدیدها</h2><p>فهرست نمونه‌ای از رویدادهای امنیتی شناسایی‌شده در محیط آزمایشی</p></div><span class="pill pill-red">۸ مورد نیازمند بررسی</span></div>
+        <div class="filter-row"><input id="threatSearch" class="search-input" placeholder="جست‌وجو بر اساس IP یا نوع رویداد..." /><select id="severityFilter" class="select-control"><option value="all">همه شدت‌ها</option><option value="زیاد">شدت زیاد</option><option value="متوسط">شدت متوسط</option><option value="کم">شدت کم</option></select></div>
+        <div class="panel table-panel full-table"><div class="table-scroll"><table><thead><tr><th>نوع رویداد</th><th>آدرس IP</th><th>شدت</th><th>زمان</th><th>وضعیت</th></tr></thead><tbody id="threatsTable"></tbody></table></div></div>
+        <p class="disclaimer">توجه: داده‌های این بخش نمونه و شبیه‌سازی‌شده هستند و بیانگر حملات واقعی یا اسکن زنده شبکه نیستند.</p>
+      </section>
+
+      <section id="networkView" class="view-panel hidden">
+        <div class="section-intro"><div><h2>وضعیت شبکه</h2><p>نمایش شاخص‌های نمونه برای بررسی وضعیت ارتباطات شبکه</p></div><span class="pill pill-green">اتصال پایدار</span></div>
+        <div class="metric-grid three">
+          <article class="metric-card"><div class="metric-label">تأخیر متوسط (Latency)</div><div class="metric-value">۲۴<span class="unit"> ms</span></div><div class="metric-foot">در محدوده مطلوب</div></article>
+          <article class="metric-card"><div class="metric-label">بسته‌های دریافت‌شده</div><div class="metric-value">۸۴.۲<span class="unit"> K</span></div><div class="metric-foot">در بازه آزمایشی</div></article>
+          <article class="metric-card"><div class="metric-label">بسته‌های ازدست‌رفته</div><div class="metric-value">۰.۲<span class="unit">٪</span></div><div class="metric-foot">نرخ پایین خطا</div></article>
+        </div>
+        <div class="panel network-panel"><h3>نمای منطقی ارتباطات</h3><div class="network-map"><div class="network-node"><span>◎</span><b>اینترنت</b><small>درگاه ورودی</small></div><div class="network-line"></div><div class="network-node main-node"><span>⬡</span><b>فایروال</b><small>کنترل ترافیک</small></div><div class="network-line"></div><div class="network-node"><span>▣</span><b>سرور داخلی</b><small>منابع سازمانی</small></div></div><p class="muted center">این دیاگرام، نمای مفهومی شبکه است و به تجهیزات واقعی متصل نیست.</p></div>
+      </section>
+
+      <section id="hardwareView" class="view-panel hidden">
+        <div class="section-intro"><div><h2>پایش سخت‌افزار و معماری کامپیوتر</h2><p>بخش آموزشی برای نمایش مفاهیم پردازنده، حافظه و ورودی/خروجی</p></div><span class="pill pill-blue">ماژول آموزشی</span></div>
+        <div class="hardware-grid">
+          <article class="panel architecture-card"><div class="panel-header"><div><h3>واحد پردازش مرکزی (CPU)</h3><p>نمای مفهومی اجزای اصلی پردازنده</p></div><span class="chip">CPU</span></div>
+            <div class="cpu-diagram"><div class="cpu-block control"><b>واحد کنترل</b><small>Control Unit</small></div><div class="cpu-block alu"><b>واحد حساب و منطق</b><small>ALU</small></div><div class="cpu-block registers"><b>ثبات‌ها</b><small>Registers</small></div><div class="cpu-bus">گذرگاه داخلی پردازنده</div></div>
+            <p class="diagram-caption">واحد کنترل، اجرای دستورها را هماهنگ می‌کند؛ ALU عملیات محاسباتی و منطقی را انجام می‌دهد و ثبات‌ها داده‌های موقت را نگه می‌دارند.</p>
+          </article>
+          <article class="panel"><div class="panel-header"><div><h3>منابع سیستم</h3><p>مقادیر نمایشی و شبیه‌سازی‌شده</p></div><span class="live-label"><i></i> نمایشی</span></div>
+            <div class="resource-row large"><div class="resource-title"><span>مصرف CPU</span><strong id="cpuDetail">۳۸٪</strong></div><div class="progress"><i id="cpuDetailBar" style="width:38%"></i></div></div>
+            <div class="resource-row large"><div class="resource-title"><span>مصرف RAM</span><strong id="ramDetail">۶۴٪</strong></div><div class="progress"><i id="ramDetailBar" class="purple-bar" style="width:64%"></i></div></div>
+            <div class="resource-row large"><div class="resource-title"><span>استفاده از Cache</span><strong>۲۱٪</strong></div><div class="progress"><i class="green-bar" style="width:21%"></i></div></div>
+            <div class="hardware-note">در مرورگر، دسترسی مستقیم به شمارنده‌های واقعی CPU و Cache امکان‌پذیر نیست؛ بنابراین این مقادیر برای نمایش آموزشی شبیه‌سازی شده‌اند.</div>
+          </article>
+        </div>
+        <article class="panel alu-panel"><div class="panel-header"><div><h3>شبیه‌ساز ساده واحد ALU</h3><p>اجرای عملیات حسابی و منطقی روی دو عدد صحیح</p></div><span class="chip">Interactive demo</span></div>
+          <div class="alu-controls"><label>عدد اول <input type="number" id="numA" value="12" /></label><label>عملیات<select id="aluOperation"><option value="add">جمع (ADD)</option><option value="sub">تفریق (SUB)</option><option value="and">AND بیتی</option><option value="or">OR بیتی</option><option value="xor">XOR بیتی</option></select></label><label>عدد دوم <input type="number" id="numB" value="5" /></label><button class="btn btn-primary" id="calculateBtn">محاسبه</button></div>
+          <div class="alu-result"><span>نتیجه خروجی ALU</span><strong id="aluResult">۱۷</strong><small id="aluBinary">نمایش دودویی: 10001</small></div>
+        </article>
+        <article class="panel concept-grid"><div><span class="concept-icon">↯</span><h3>وقفه‌ها (Interrupts)</h3><p>وقفه سازوکاری است که به پردازنده اجازه می‌دهد در پاسخ به رویدادهای مهم، اجرای جاری را موقتاً متوقف کرده و به سرویس‌دهی رویداد بپردازد.</p></div><div><span class="concept-icon">⇄</span><h3>ورودی و خروجی (I/O)</h3><p>واحدهای ورودی/خروجی تبادل داده میان پردازنده، حافظه و تجهیزات جانبی را مدیریت می‌کنند. کنترلرها و گذرگاه‌ها در این ارتباط نقش دارند.</p></div><div><span class="concept-icon">▥</span><h3>حافظه نهان (Cache)</h3><p>Cache حافظه‌ای کوچک و سریع است که داده‌ها و دستورهای پراستفاده را نزدیک پردازنده نگه می‌دارد تا میانگین زمان دسترسی کاهش یابد.</p></div></article>
+      </section>
+
+      <section id="reportsView" class="view-panel hidden">
+        <div class="section-intro"><div><h2>گزارش‌ها و مستندات</h2><p>خلاصه وضعیت داشبورد و اطلاعات پروژه دانشگاهی</p></div><button class="btn btn-primary" id="reportExport">دریافت CSV</button></div>
+        <div class="panel report-card"><h3>درباره پروژه CyberGuard</h3><p>CyberGuard یک نمونه داشبورد آموزشی برای آشنایی با مفاهیم پایش امنیت سایبری و معماری کامپیوتر است. این پروژه با HTML، CSS و JavaScript پیاده‌سازی شده و برای انتشار روی GitHub Pages آماده است.</p><div class="report-facts"><div><small>حوزه پروژه</small><b>امنیت سایبری و معماری کامپیوتر</b></div><div><small>فناوری‌ها</small><b>HTML · CSS · JavaScript</b></div><div><small>نوع داده</small><b>نمونه و شبیه‌سازی‌شده</b></div><div><small>نسخه</small><b>۱.۰.۰</b></div></div></div>
+        <div class="panel report-card"><h3>محدودیت‌ها و ملاحظات علمی</h3><ul class="report-list"><li>رویدادها و آمار امنیتی برای نمایش عملکرد رابط کاربری شبیه‌سازی شده‌اند.</li><li>سامانه به فایروال، تجهیزات شبکه یا سرویس تشخیص نفوذ واقعی متصل نیست.</li><li>اطلاعات مصرف CPU، RAM و Cache از سیستم کاربر خوانده نمی‌شوند.</li><li>برای استفاده عملیاتی، نیاز به پیاده‌سازی بک‌اند امن، احراز هویت و اتصال به منابع داده معتبر وجود دارد.</li></ul></div>
+      </section>
+
+      <footer class="footer"><span>© ۲۰۲۶ CyberGuard — پروژه آموزشی معماری کامپیوتر</span><span>نسخه ۱.۰.۰ <i></i> رابط کاربری آماده انتشار</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="helpModal"><div class="modal"><button class="modal-close" id="closeHelp">×</button><div class="modal-icon">?</div><h2>راهنمای CyberGuard</h2><p>از منوی سمت راست برای جابه‌جایی بین بخش‌ها استفاده کنید. در بخش سخت‌افزار، شبیه‌ساز ALU امکان انجام عملیات جمع، تفریق و منطق بیتی را فراهم می‌کند.</p><p class="muted">تمام داده‌های امنیتی و منابع سخت‌افزاری این نسخه نمایشی هستند و برای آموزش و ارائه دانشگاهی طراحی شده‌اند.</p><button class="btn btn-primary" id="gotIt">متوجه شدم</button></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
